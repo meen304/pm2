@@ -1,0 +1,4 @@
+deploy backend
+pm2 start npm --name be-api --time -- start
+deploy frontend
+pm2 start npm --name "fe-web2" -- start --p - 3030
