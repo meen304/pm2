@@ -2,3 +2,54 @@ deploy backend
 pm2 start npm --name be-api --time -- start
 deploy frontend
 pm2 start npm --name "fe-web2" -- start --p - 3030
+
+
+
+
+// ******************************* windows  *************************
+pm2 deploy
+
+cd /d "C:\programing language\9park_project2\backend"
+pm2 delete 9park-backend
+pm2 start index.js --name 9park-backend --cwd "C:\programing language\9park_project2\backend" --time
+pm2 logs 9park-backend --lines 100
+
+                                            
+
+cd /d "C:\programing language\9park_project2\frontend"
+pm2 delete 9park-frontend
+npm run build
+pm2 start node_modules/next/dist/bin/next --name 9park-frontend -- start -p 3030
+pm2 ls
+pm2 logs 9park-frontend --lines 80       
+
+
+pm2 ls
+pm2 save                                                                   
+
+
+// ************************* 
+:: เปิด CMD ด้วย user ที่จะใช้งานจริง (ไม่ต้อง Run as administrator)
+
+npm i -g pm2 pm2-windows-startup
+setx PM2_HOME "%USERPROFILE%\.pm2"
+
+:: เริ่มแอป
+cd /d "C:\programing language\9park_project2\backend"
+pm2 start npm --name be-api -- start
+
+cd /d "C:\programing language\9park_project2\frontend"
+npm run build
+pm2 start npm --name fe-web2 -- start -- -p 3030
+
+:: บันทึกรายการ process + ติดตั้ง auto-start ตอน login
+pm2 save
+pm2-startup install
+
+:: เช็คว่า registry startup ถูกสร้างแล้ว
+reg query HKCU\Software\Microsoft\Windows\CurrentVersion\Run /v PM2
+pm2 ls
+
+pm2 save
+pm2-startup install
+
